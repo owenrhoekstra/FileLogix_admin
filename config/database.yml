@@ -1,0 +1,39 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: filelogix
+  host: 127.0.0.1
+  port: 5433
+  username: owenrhoekstra
+  password: <%= ENV["DB_PASSWORD"] %>
+
+test:
+  <<: *default
+  database: file_logix_admin_test
+  host: 127.0.0.1
+  port: 5433
+  username: owenrhoekstra
+  password: <%= ENV["DB_PASSWORD"] %>
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: filelogix
+    username: owenrhoekstra
+    password: <%= ENV["DB_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: filelogix
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: file_logix_admin_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: file_logix_admin_production_cable
+    migrations_paths: db/cable_migrate
