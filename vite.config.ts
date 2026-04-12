@@ -17,10 +17,5 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 3036,
     strictPort: true,
-    hmr: {
-      host: "orh-home-server.tailac3f56.ts.net",
-      protocol: "wss",
-      clientPort: 443
-    }
   }
 })

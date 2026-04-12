@@ -7,7 +7,7 @@
     "autoBuild": true,
     "publicOutputDir": "vite-dev",
     "port": 3036,
-    "host": "orh-home-server.tailac3f56.ts.net"
+    "host": "localhost"
   },
   "test": {
     "autoBuild": true,
@@ -15,6 +15,6 @@
     "port": 3036
   },
   "dev_server": {
-    "https": true
+    "https": false
   }
 }
