@@ -1,4 +1,15 @@
-import { mount } from 'svelte'
-import Dashboard from '../components/dashboard.svelte'
+import { createApp } from 'vue'
+import { router } from '../router'
+import PrimeVue from 'primevue/config'
+import Aura from '@primeuix/themes/aura'
+import App from '../App.vue'
+import '../app.css'
 
-mount(Dashboard, { target: document.getElementById('svelte-app') })
+const app = createApp(App)
+app.use(router)
+app.use(PrimeVue, {
+    theme: {
+        preset: Aura
+    }
+})
+app.mount('#app')

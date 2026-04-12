@@ -1,10 +1,26 @@
 import { defineConfig } from 'vite'
 import RubyPlugin from 'vite-plugin-ruby'
-import { svelte } from '@sveltejs/vite-plugin-svelte'
+import vue from '@vitejs/plugin-vue'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
+  resolve: {
+    dedupe: ['vue', 'vue-router'],
+    conditions: ['browser'],
+  },
   plugins: [
     RubyPlugin(),
-    svelte()
-  ]
+    vue(),
+    tailwindcss()
+  ],
+  server: {
+    host: "0.0.0.0",
+    port: 3036,
+    strictPort: true,
+    hmr: {
+      host: "orh-home-server.tailac3f56.ts.net",
+      protocol: "wss",
+      clientPort: 443
+    }
+  }
 })

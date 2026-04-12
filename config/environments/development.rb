@@ -77,4 +77,5 @@ Rails.application.configure do
   # config.generators.apply_rubocop_autocorrect_after_generate!
 
   config.hosts << "owens-macbook-pro.tailac3f56.ts.net"
+  config.hosts << "orh-home-server.tailac3f56.ts.net"
 end
